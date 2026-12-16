@@ -18,6 +18,7 @@ player_x = 200
 player_y = 200
 speed=5
 radius=30
+scene="menu"
 
 # ---------------------------
 
