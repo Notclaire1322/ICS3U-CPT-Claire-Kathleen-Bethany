@@ -10,11 +10,15 @@ SIZE = (WIDTH, HEIGHT)
 screen = pygame.display.set_mode(SIZE)
 clock = pygame.time.Clock()
 
+
 # ---------------------------
-# Initialize global variables
+# Initialize global variables location 
 
 circle_x = 200
 circle_y = 200
+
+mon_chx = 300
+mon_chy = 300 
 
 # ---------------------------
 
@@ -24,14 +28,19 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+        elif event.type == pygame.MOUSEBUTTONDOWN:
+            print(event.pos)
 
     # GAME STATE UPDATES
     # All game math and comparisons happen here
 
     # DRAWING
     screen.fill((255, 255, 255))  # always the first drawing command
-
+    mon_ch_rect = (10, HEIGHT, 5, WIDTH)
     pygame.draw.circle(screen, (0, 0, 255), (circle_x, circle_y), 30)
+    pygame.draw.circle(screen, ("#A7221D"), (mon_chx, mon_chy), 40)
+    pygame.draw.ellipse(screen, ("#A7221D"), mon_ch_rect)
+    
 
     # Must be the last two lines
     # of the game loop
